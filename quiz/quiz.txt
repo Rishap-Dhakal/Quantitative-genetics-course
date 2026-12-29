@@ -1,0 +1,456 @@
+# Format: "M n" starts a module. Q question / = correct / - wrong (x3) / > explanation. C front | back is a flashcard.
+M 1
+Q At a locus with a = 10 and d = 0, what does the average effect of substitution depend on?
+= Only a, because d is zero
+- The allele frequency p
+- Both a and p together
+- The dominance variance
+> α = a + d(q − p). With d = 0 the frequency term vanishes.
+Q With complete dominance, at what frequency of the favourable dominant allele is additive variance highest?
+= p = 0.25
+- p = 0.50
+- p = 0.75
+- p = 1.00
+> The variance peaks when the dominant allele is rare, since most of the contrast is then between the common homozygote and the heterozygote.
+Q What do full sibs share beyond half the additive variance?
+= A quarter of the dominance variance
+- Half of the dominance variance
+- None of the dominance variance
+- All of the dominance variance
+> Full sibs have probability 1/4 of sharing both alleles by descent. They often share common environment as well.
+Q A trait has h² = 0.8. Which statement is right?
+= Most phenotypic variance here is additive genetic
+- The environment cannot change the average value
+- Eighty percent of an animal's value is genetic
+- The trait has the same h² in any other herd
+> Heritability is a ratio of variances for one population in one environment. It says nothing about how far management could move the mean.
+Q Why are breeding values regression-based rather than equal to genotypic values?
+= Parents transmit alleles, not genotypes
+- Genotypic values can't be measured
+- Environment changes gene action
+- Alleles always act additively
+> The breeding value is the part of genotypic value predicted by allele count. The rest is dominance deviation.
+C Average effect of substitution | $\alpha = a + d(q-p)$
+C Additive variance at one locus | $2pq\alpha^2$
+C Dominance variance at one locus | $(2pqd)^2$
+C Breeding value of A1A1 | $2q\alpha$
+M 2
+Q Two solutions of the same normal equations give different treatment effects. What is identical in both?
+= Every estimable contrast
+- Every treatment effect
+- The overall mean term
+- The first solution value
+> Estimable functions do not depend on which generalised inverse was used.
+Q When is GLS preferred over OLS?
+= When records are correlated or have unequal variance
+- When the design matrix has too many columns to fit
+- When there are only fixed effects to be estimated
+- When the residuals are independent and homogeneous
+> GLS weights by the inverse of V. With V = Iσ² it reduces to OLS.
+Q A sire with 4 progeny averages +10. With σ²e/σ²s = 12, what is its random-effect estimate?
+= +2.5
+- +3.3
+- +7.5
+- +10
+> Shrinkage is 4 / (4 + 12) = 0.25, so 0.25 × 10 = 2.5.
+Q You want to compare two models with different fixed effects. What should you avoid?
+= A likelihood ratio using REML likelihoods
+- A likelihood ratio using ML likelihoods
+- An F or Wald test of the extra terms
+- A check of residual plots for each one
+> REML likelihoods are based on contrasts that change when the fixed effects change, so they are not comparable.
+Q What is the residual variance on the underlying scale for a binary trait with a logit link?
+= π²/3
+- 1
+- p(1 − p)
+- Estimated from data
+> It is fixed by the logistic distribution. The probit link uses 1.
+C Condition for $k'b$ to be estimable | $k'(X'X)^-X'X = k'$
+C GLS equations | $X'V^{-1}X\hat b = X'V^{-1}y$
+C What BLUE stands for | Best linear unbiased estimator: smallest variance among linear unbiased estimators
+C Shrinkage factor for a random group mean | $n/(n+\sigma^2_e/\sigma^2_u)$
+M 3
+Q You halve the generation interval and accuracy drops from 0.8 to 0.5, all else equal. What happens to annual gain?
+= It rises by 25%
+- It falls by 38%
+- It stays the same
+- It rises by 60%
+> Gain is proportional to r / L: (0.5 / 0.5) relative to (0.8 / 1) = 1.25.
+Q What is the accuracy of selection on one own record when h² = 0.36?
+= 0.60
+- 0.36
+- 0.18
+- 0.72
+> r = h = √0.36.
+Q Selecting 10% gives i = 1.75. Roughly what does selecting 1% give?
+= 2.67
+- 3.52
+- 17.6
+- 1.94
+> Intensity rises slowly in the tail. Ten times the candidates give about 50% more intensity.
+Q Which trait gains most in accuracy from a progeny test, compared with an own record?
+= One with low heritability
+- One with high heritability
+- One with no additive variance
+- One already measured repeatedly
+> With h² = 0.1 an own record gives 0.32 and 50 progeny give 0.75.
+Q How should you split selection across age classes?
+= One truncation point on EBV across all ages
+- Equal numbers selected out of every age class
+- Always select only from the youngest age class
+- Always select only the most accurate animals
+> A common threshold maximises the mean of those selected. The optimum age structure follows from it.
+C Annual gain, two sexes | $\dfrac{i_mr_m+i_fr_f}{L_m+L_f}\,\sigma_A$
+C Accuracy from $n$ half-sib progeny | $\sqrt{n/(n+\lambda)},\ \lambda=(4-h^2)/h^2$
+C Intensity for selecting the best 5% | about 2.06
+C Selection differential and response | $S=i\sigma_P$ and $R=h^2S$
+M 4
+Q What causes the Bulmer effect?
+= Negative LD built up among selected parents
+- Permanent loss of alleles from small samples
+- New mutations with unfavourable effects
+- Inbreeding depression of the population mean
+> It is a covariance effect between loci. Allele frequencies need not change at all.
+Q Selection stops. What happens to the variance lost to the Bulmer effect?
+= Recombination restores most of it
+- It remains lost until migration
+- It falls further each generation
+- Mutation slowly replaces it
+> LD between unlinked loci halves each generation once selection stops.
+Q What is Ne with 5 males and 100 females under random mating?
+= About 19
+- About 105
+- About 53
+- About 5
+> 4 × 5 × 100 / 105 = 19. The rarer sex dominates.
+Q Which part of the genetic variance is untouched by the Bulmer effect?
+= Mendelian sampling variance
+- Between-family variance
+- Variance among sires
+- Variance of parent averages
+> Segregation within families renews variance each generation. Only inbreeding of the parents reduces it.
+Q Why does BLUP selection tend to raise inbreeding compared with mass selection?
+= Relatives share information and get selected together
+- BLUP ignores pedigree when ranking the candidates
+- BLUP reduces the accuracy of selecting among sibs
+- BLUP selects more parents than mass selection does
+> Family information raises the correlation among EBVs of sibs, more so at low heritability.
+C Rate of inbreeding and $N_e$ | $\Delta F = 1/(2N_e)$
+C $N_e$ from numbers of parents | $4N_mN_f/(N_m+N_f)$
+C Variance reduction factor $k$ | $k=i(i-t)$
+C Inbreeding coefficient from parents | Half the additive relationship between the parents
+M 5
+Q What changes ordinary least squares equations into Henderson's mixed model equations?
+= Adding A⁻¹λ to the random-effect block
+- Adding λ to the fixed-effect block
+- Replacing the records by their ranks
+- Deleting all animals without records
+> That one term shrinks the solutions and links relatives.
+Q With both parents known and not inbred, what is added to the animal's own diagonal of A⁻¹?
+= 2
+- 1
+- 4/3
+- 1/2
+> The Mendelian sampling variance is 1/2, so its inverse is 2.
+Q Two bulls both have EBV +10, with accuracies 0.5 and 0.9. Which has the higher expected progeny mean?
+= They are expected to be equal
+- The bull with accuracy 0.9
+- The bull with accuracy 0.5
+- It is impossible to compare
+> E(u | û) = û. Accuracy tells you about risk, not about expectation.
+Q How can an animal without records have a non-zero EBV?
+= Relatives' records reach it through A⁻¹
+- Its fixed effects are added to its EBV
+- The program assigns it a random value
+- It takes the average of all the records
+> Relationships carry information both up and down the pedigree.
+Q What do genetic groups correct for?
+= Unknown parents from bases of different merit
+- Different residual variance in each herd
+- Non-additive gene action within the breed
+- Repeated records on the same animals
+> Without groups all unknown parents are treated as one base population with mean zero.
+C Variance ratio in the MME | $\lambda=(1-h^2)/h^2$
+C Accuracy from PEV | $r=\sqrt{1-\text{PEV}/((1+F)\sigma^2_A)}$
+C Diagonal of $A$ | $1+F_i$
+C $1/d_i$ with 2, 1 or 0 known parents (no inbreeding) | 2, 4/3, 1
+M 6
+Q In a paternal half-sib design, what does the between-sire variance estimate?
+= One quarter of the additive variance
+- One half of the additive variance
+- All of the additive variance
+- One quarter of the phenotypic variance
+> Half sibs have additive relationship 1/4.
+Q What is the main advantage of REML over ML?
+= It accounts for d.f. used by fixed effects
+- It never needs any iterations to be solved
+- It doesn't assume a normal distribution
+- It gives larger likelihoods for any model
+> ML variance estimates are biased downwards. The bias grows with the number of fixed effects.
+Q You test σ²s = 0 and get LRT = 3.0. The χ²(1) tail is 0.083. What p-value is appropriate?
+= 0.042
+- 0.083
+- 0.166
+- 0.021
+> Zero is on the boundary, so the reference is a 50:50 mixture and the tail is halved.
+Q Litter effects are left out of a pig model. What is the likely result?
+= Additive variance is overestimated
+- Additive variance is underestimated
+- Residual variance becomes negative
+- Heritability is estimated as zero
+> Full sibs look alike partly through shared litter environment, and the model gives the credit to genes.
+Q What does an AR1 ⊗ AR1 residual structure describe in a field trial?
+= Correlation that fades with row and column distance
+- A different residual variance for every plot in the trial
+- Genetic correlation among the varieties being tested
+- Random block effects with no spatial pattern within
+> Neighbouring plots are more alike. Correlation falls by a constant factor per row and per column.
+C Half-sib heritability | $4\sigma^2_s/(\sigma^2_s+\sigma^2_e)$
+C Best half-sib family size for estimating $h^2$ | About $4/h^2$
+C Drop in log-likelihood that marks a 95% interval | 1.92 units
+C Parameters in an unstructured $t\times t$ matrix | $t(t+1)/2$
+M 7
+Q What are the optimal selection index weights?
+= b = P⁻¹Gv
+- b = G⁻¹Pv
+- b = PG⁻¹v
+- b = Gv
+> They maximise the correlation between index and objective.
+Q You have multi-trait BLUP EBVs for every trait in the objective. How should you combine them?
+= Weight each EBV by its economic value
+- Weight each EBV by its heritability
+- Weight each EBV by its own accuracy
+- Recompute P⁻¹G and apply it to them
+> Multi-trait EBVs already contain the correct regressions.
+Q When does indirect selection on X beat direct selection on Y (same intensity)?
+= When rg × hX is greater than hY
+- When rg is greater than zero
+- When hX is greater than hY
+- When rp is greater than rg
+> CR / R = rg hX / hY.
+Q An economic value should be calculated while other objective traits are
+= held constant
+- changing with it
+- left unspecified
+- set to zero gain
+> Otherwise you double count benefits or costs already carried by the other traits.
+Q You force zero change in a trait. What happens to total economic response, compared with the optimal index?
+= It can't be higher
+- It always doubles
+- It is always equal
+- It is always zero
+> A constraint can never improve the optimum. The implied cost shows what the restriction is worth.
+C Response in the objective | $R_H=i\sigma_I$
+C Response in each trait | $i\,b'G/\sigma_I$
+C Correlated response | $i\,h_Xh_Yr_g\sigma_{P_Y}$
+C Desired-gains weights | $b=G^{-1}d$
+M 8
+Q The prior is Beta(1, 1) and 3 of 10 animals are affected. What is the posterior?
+= Beta(4, 8)
+- Beta(3, 7)
+- Beta(3, 10)
+- Beta(4, 11)
+> Add successes to the first parameter and failures to the second.
+Q In what sense is BLUP Bayesian?
+= It is the posterior mean of u with known variances
+- It always samples breeding values by Gibbs sampling
+- It uses a flat prior distribution on breeding values
+- It estimates the variance components from a prior
+> The normal distribution of u with variance Aσ²A acts as the prior.
+Q What does a 95% credible interval say?
+= P(parameter in interval) = 0.95, given data and model
+- 95% of repeated experiments give this exact interval
+- 95% of the observed records fall inside the interval
+- The hypothesis of no effect is rejected in 95% of cases
+> The second idea belongs to confidence intervals and refers to the procedure.
+Q A chain keeps 10,000 samples with an effective size of 150. What should you do?
+= Run it longer or improve the sampler's mixing
+- Report it, since 10,000 samples is plenty
+- Thin to 150 samples, then report normally
+- Remove the prior and then run it once more
+> Precision depends on effective size. Thinning throws information away rather than adding any.
+Q Which prior sets a share of SNP effects exactly to zero?
+= BayesCπ
+- BayesA
+- SNP-BLUP
+- Bayesian LASSO
+> BayesA and the LASSO shrink strongly but do not put probability mass on zero.
+C Posterior in one line | Posterior is proportional to likelihood × prior
+C Beta–binomial update | Beta$(a+k,\ b+n-k)$
+C Gibbs sampling | Draw each parameter in turn from its conditional distribution given all the others
+C Prior in BayesB | Many effects exactly zero, the rest $t$-distributed
+M 9
+Q A marker has r² = 0.25 with a QTL. How much larger must the sample be, compared with testing the QTL itself?
+= About 4 times
+- About 2 times
+- About 16 times
+- No larger at all
+> Required sample size scales with 1 / r².
+Q Ne = 100. What is the expected r² at 1 cM?
+= 0.20
+- 0.71
+- 0.05
+- 0.50
+> 1 / (1 + 4 × 100 × 0.01) = 1/5.
+Q A GWAS has λ = 3 without a relationship matrix and 1.02 with one. What is the best reading?
+= Structure caused most of the inflation
+- The trait is controlled by few genes
+- The model with G has lost all power
+- Genotyping error caused the inflation
+> Relatedness made many SNPs track family or breed. The mixed model absorbed it.
+Q Why can GWAS map more finely than a half-sib QTL study?
+= It uses many generations of past recombination
+- It uses more accurate phenotypes on each animal
+- It doesn't need any correction for relatedness
+- It tests a smaller number of markers in total
+> Historical recombination breaks LD down to short distances.
+Q A significant SNP effect shrinks by half in replication. What is the usual cause?
+= Winner's curse in the discovery sample
+- Epistasis that is absent in discovery
+- LD that increased between the studies
+- Bonferroni correction being too strict
+> Estimates that pass a strict threshold are selected for being large.
+C $r^2$ between two loci | $D^2/(p_Aq_Ap_Bq_B)$
+C Expected LD at distance $c$ | $1/(1+4N_ec)$
+C Age of LD at distance $c$ Morgans | About $1/(2c)$ generations
+C Bonferroni v FDR | Any false positive v the share of false positives among the hits
+M 10
+Q GBLUP and SNP-BLUP give the same GEBVs. How should you choose between them?
+= By whether animals or SNPs are fewer
+- By whether the trait has major genes
+- By which one has the higher accuracy
+- By whether the pedigree is complete
+> They are equivalent models, so only computing differs.
+Q What does ssGBLUP add to A⁻¹ for the genotyped animals?
+= G⁻¹ − A₂₂⁻¹
+- G − A₂₂
+- G⁻¹ + A₂₂⁻¹
+- (G − A₂₂)⁻¹
+> The pedigree information among genotyped animals is replaced by genomic information.
+Q N = 2000, h² = 0.5, Me = 1000. What accuracy does the Daetwyler formula give?
+= 0.71
+- 0.50
+- 0.82
+- 0.58
+> Nh² = 1000, so √(1000 / 2000) = 0.71.
+Q The regression of y on GEBV in validation animals is 0.7. What does it mean?
+= GEBVs are over-dispersed
+- GEBVs are under-dispersed
+- Accuracy must equal 0.7
+- Heritability is about 0.7
+> A slope below 1 means that differences among GEBVs overstate the real differences.
+Q What does genomic prediction capture that a pedigree parent average can't?
+= Mendelian sampling differences among full sibs
+- Average merit of the two parents of each animal
+- Effects of the herd in which each animal lives
+- Dominance deviations between the two parents
+> Full sibs have equal parent averages but inherit different segments.
+C VanRaden's first $G$ | $WW'/2\sum p_j(1-p_j)$
+C Daetwyler accuracy | $\sqrt{Nh^2/(Nh^2+M_e)}$
+C Predictive ability to accuracy | Divide $r(\text{GEBV},y)$ by $h$
+C What raises $M_e$ | Larger $N_e$ and a longer genome
+M 11
+Q Which result shows that GxE will change selection decisions?
+= A low genetic correlation between environments
+- A larger genetic variance in one environment
+- A highly significant environment main effect
+- A larger residual variance in one environment
+> A low rg implies re-ranking. Unequal variance alone is scaling.
+Q In Finlay–Wilkinson, a slope of 1 means that the genotype
+= responds like the average genotype
+- doesn't respond to the environment
+- has the highest mean performance
+- has the lowest residual variance
+> Slopes are relative to the average response, so the mean slope is 1.
+Q rg between nucleus and farm is 0.7, with equal accuracies. How much of the direct gain reaches the farm?
+= 70%
+- 49%
+- 30%
+- 84%
+> The correlated response is proportional to rg.
+Q Why use a factor analytic model with 20 environments?
+= It needs far fewer parameters than unstructured
+- It assumes that all the correlations are equal
+- It removes the need for any genetic connections
+- It forces genetic variance to be equal everywhere
+> FA(1) uses 40 parameters, against 210 for an unstructured matrix.
+Q You want to predict untested genotypes in untested environments. Which validation is right?
+= Leave out genotypes and environments together
+- Leave out random plots from anywhere at all
+- Leave out genotypes in the tested environments
+- Leave out environments with tested genotypes
+> The validation must copy the prediction problem, otherwise accuracy is overstated.
+C Finlay–Wilkinson interaction term | $\beta_iE_j$ with $E_j$ the environment mean
+C AMMI | Additive main effects, then an SVD of the interaction residuals
+C Factor analytic covariance | $\Lambda\Lambda'+\Psi$
+C Efficiency of indirect selection | $r_g\,r_1/r_2$
+M 12
+Q What does optimal contribution selection maximise?
+= Merit with a penalty on coancestry
+- Accuracy for a fixed testing cost
+- The number of parents in each year
+- Intensity for a fixed family size
+> It maximises c'û − λc'Ac, where the second term is parental coancestry.
+Q In the lab's ten-generation simulation, why did 2 sires gain less than 5 sires?
+= Variance was lost quickly to inbreeding
+- Selection intensity was lower at first
+- The generation interval was longer
+- Accuracy of dams was much lower
+> High early intensity was paid for by lost variance.
+Q Genomic selection cuts ΔF per generation but halves the interval. What should you monitor?
+= ΔF per year
+- ΔF per family
+- F of dams only
+- Pedigree depth
+> Faster turnover can raise annual inbreeding even if each cycle is better.
+Q What does two-stage selection usually offer?
+= Most of the gain at a much lower testing cost
+- More gain than testing every candidate fully
+- A lower selection intensity but no savings
+- Higher heritability in the second-stage trait
+> A cheap first screen focuses costly measurement on the best candidates.
+Q Which trait benefits most from genomic selection?
+= Carcass quality, measured after slaughter
+- Growth rate, measured early on both sexes
+- Coat colour, controlled by one known gene
+- Body weight, with h² = 0.6 at weaning
+> Candidates can't have own records, so genomic information adds the most.
+C Optimal contribution objective | $\max c'\hat u-\lambda c'Ac$
+C Long-term yearly contribution of a new cohort | $1/(L_m+L_f)$
+C Differential evolution trial vector | $x_a+F(x_b-x_c)$
+C What mate allocation does to long-term $\Delta F$ | It delays inbreeding but does not change the long-term rate
+M 13
+Q Groups of 5 with direct effect +2 and social effect −1 for an animal. What is its total breeding value?
+= −2
+- +1
+- −3
+- +2
+> TBV = A_D + (n − 1)A_S = 2 + 4 × (−1) = −2. It performs well and costs its group more.
+Q R₀ falls from 2 to 0.9 through selection. What happens after one infected animal arrives?
+= Large outbreaks no longer occur
+- About 90% of animals still catch it
+- The epidemic peaks a little earlier
+- Every animal has become resistant
+> Below 1 each case causes fewer than one new case on average, so chains die out.
+Q X → Z ← Y with X and Y independent. What happens if you adjust for Z?
+= X and Y become associated
+- X and Y stay independent
+- Confounding is removed
+- The effect of X is halved
+> Z is a collider. Conditioning on it opens a path.
+Q What is the main point of the false discovery rate?
+= Limits the expected share of false hits among all hits
+- Limits the chance of making even a single false hit
+- Limits the share of true effects that are missed
+- Limits the number of tests that can be performed
+> Controlling the chance of any false hit is family-wise control (Bonferroni).
+Q A base call has Phred quality Q30. What is its error probability?
+= 1 in 1000
+- 1 in 30
+- 1 in 300
+- 3 in 100
+> P = 10^(−30/10) = 0.001.
+C Total breeding value with social effects | $A_D+(n-1)A_S$
+C $R_0$ in an SIR model | $\beta/\gamma$
+C Collider rule | Do not condition on it: that creates a false association
+C McDonald–Kreitman share of adaptive substitutions | $1-\dfrac{D_sP_n}{D_nP_s}$

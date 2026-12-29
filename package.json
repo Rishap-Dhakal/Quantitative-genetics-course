@@ -1,0 +1,1 @@
+{"name":"quantitative-genetics-course","private":true,"type":"module","scripts":{"build":"node build.mjs"},"devDependencies":{"katex":"0.16.22","marked":"16.1.1"}}

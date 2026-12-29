@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantitative genetics course</title>
+<meta name="claude:search" content="A revision course in quantitative genetics and animal breeding with 13 modules, interactive figures with sliders, worked examples, R code, quizzes and flashcards. White pages with an ear-tag yellow opening panel. Also known as a study guide or course notes for BLUP, GWAS and genomic selection.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@__KV__/dist/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191919);--ink:light-dark(#17150c,#f0eee6);--soft:light-dark(#5c594c,#b0ad9f);--line:light-dark(#dedbd0,#3a3833);--tag:light-dark(#ffd21f,#e6b800);--tagink:#17150c;--wash:light-dark(#f7f5ee,#23221e);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--mute:light-dark(#c3c0b4,#57554d);--ok:light-dark(#006c10,#5fd070);--no:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}select{max-width:100%}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(36px,5.5vw,52px);margin:0 0 .35em}h2{font-size:29px;margin:1.7em 0 .5em}h3{font-size:22px;margin:1.4em 0 .4em}
+p,ul,ol{max-width:68ch}a{color:inherit;text-decoration-color:var(--s1);text-underline-offset:3px;text-decoration-thickness:2px}
+button,select{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+button.pri{background:var(--tag);color:var(--tagink);border-color:var(--tag)}:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.scroll,pre{overflow-x:auto}table{border-collapse:collapse;font-size:16px}th,td{padding:8px 16px 8px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:2px solid var(--ink)}
+pre{background:var(--wash);padding:16px;border-radius:8px;font-size:14px;line-height:1.5}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;text-align:left!important}.katex-display>.katex{text-align:left!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;gap:4px 20px;align-items:center;padding:6px max(16px,4vw);overflow-x:auto}
+nav a{flex:none;font-weight:600;text-decoration:none;padding:10px 0}nav a[aria-current]{box-shadow:inset 0 -4px var(--tag)}nav select{margin-left:auto;flex:0 1 260px;min-width:130px}
+.wrap{max-width:1120px;margin:auto;padding:36px max(16px,4vw) 72px}[hidden]{display:none!important}
+</style>
+<nav aria-label="Course"><a href="#home">Course</a><a href="#cards">Flashcards</a><a href="#formulas">Formulas</a><a href="#sources">Sources</a><select id="jump" aria-label="Go to module"></select></nav>
+<style>
+.hero{background:var(--tag);color:var(--tagink);padding:clamp(28px,4vw,52px) max(16px,4vw)}.hero>div{max-width:1120px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
+.hero p{font-size:19px;line-height:1.45;margin:0 0 22px}.hero button{background:#17150c;color:#fff;border-color:#17150c}.hero .viz{margin:0}
+.viz{background:var(--bg);color:var(--ink);border-radius:12px;padding:18px 18px 10px;margin:28px 0;border:2px solid var(--ink)}.viz h3{margin:0 0 10px}
+.ctl{display:flex;flex-wrap:wrap;gap:4px 28px}.ctl label{flex:1 1 180px;display:grid;grid-template-columns:1fr auto;font-size:15px}.ctl output{font-weight:600;font-variant-numeric:tabular-nums}.ctl input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--s1)}.ctl .tog{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;font-size:16px}.tog input{width:22px;height:22px;accent-color:var(--s1)}
+.plot{position:relative;margin-top:8px}.plot svg{display:block;touch-action:pan-y}.plot text{font:13px Barlow,sans-serif;fill:var(--soft)}.plot .ink{fill:var(--ink);font-weight:600}.g{stroke:var(--line)}.ax{stroke:var(--soft)}.ref{stroke:var(--soft);stroke-dasharray:5 4}
+.lg{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:15px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
+.tip{position:absolute;top:60px;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 11px;border-radius:7px;width:max-content;max-width:190px}.note{font-size:16px;font-weight:500;margin:8px 0;min-height:1.6em}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}figure{margin:0}figcaption{font-weight:600;margin-bottom:6px}.mx{display:grid;grid-template-columns:18px repeat(8,minmax(0,1fr));gap:2px;font-size:13px;text-align:center}.mx i{font-style:normal;aspect-ratio:1.25;display:grid;place-items:center;border-radius:3px}.mx b{align-self:center}
+.mods{list-style:none;padding:0;margin:0;max-width:none;columns:2 420px;column-gap:48px}.mods li{break-inside:avoid;border-bottom:1px solid var(--line)}.mods a{display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;padding:12px 0;text-decoration:none;min-height:62px}.mods a:hover .nm{text-decoration:underline;text-decoration-color:var(--s1)}
+.no{font:700 22px "Barlow Condensed",sans-serif;background:var(--tag);color:var(--tagink);border-radius:8px 8px 14px 14px;height:44px;display:grid;place-items:center}.nm{font-weight:600;font-size:18px;line-height:1.25}.sc{font-size:15px;color:var(--soft)}
+@media(max-width:820px){.hero>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section id="v-home"><div class="hero"><div><div><h1>Quantitative genetics course</h1><p>Thirteen modules follow the Armidale summer courses from 2003 to 2026, from one gene to a whole breeding program. Move a slider, work the example, then test yourself.</p><button id="cont">Start module 1</button></div><div class="viz" data-viz="select" data-k="h"></div></div></div>
+<div class="wrap"><h2 style="margin-top:0">Modules</h2><ol class="mods" id="mods"></ol>
+<h2>A four-week plan</h2><div class="scroll"><table><thead><tr><th>Week</th><th>Study</th><th>Be able to do this without notes</th></tr></thead><tbody>
+<tr><td>1</td><td>Modules 1–4</td><td>Predict yearly gain for two schemes and say why variance falls</td></tr><tr><td>2</td><td>Modules 5–7</td><td>Write the mixed model equations; compute index weights for two traits</td></tr><tr><td>3</td><td>Modules 8–10</td><td>Explain GBLUP, SNP-BLUP and Bayesian priors as one family</td></tr><tr><td>4</td><td>Modules 11–13</td><td>Design a program and defend it on gain, inbreeding and cost</td></tr></tbody></table></div>
+<p>Do the flashcards on days 1, 3, 7 and 21 after each module. Retake any quiz where you scored below 4 out of 5.</p></div></section>
+<section id="v-mod" class="wrap" hidden><article id="art"></article><div id="quiz"></div><p id="pn"></p></section>
+<section id="v-cards" class="wrap" hidden><h1>Flashcards</h1><p>Say the answer aloud before you turn the card. Cards you miss come back sooner.</p><p><select id="deck" aria-label="Choose a deck"></select></p><div id="fc"></div></section>
+<section id="v-formulas" class="wrap" hidden><h1>Formula sheet</h1><div id="fs"></div></section>
+<section id="v-sources" class="wrap" hidden><article id="src"></article></section>
+</main>
+<style>
+#art{max-width:820px}#art>p:first-of-type{font-size:19px}.lab{margin:10px 0}.lab summary{font-weight:600;cursor:pointer;min-height:44px;padding:10px 0}.lab button{margin-bottom:8px}
+#quiz{background:var(--wash);border-radius:12px;padding:6px clamp(16px,3vw,32px) 24px;margin-top:44px;max-width:820px}fieldset{border:0;padding:0;margin:26px 0}legend{font-weight:600;font-size:18px;padding:0 0 8px}
+.op{display:block;width:100%;text-align:left;margin:7px 0;padding:9px 14px;font-weight:500;border:1.5px solid var(--line)}.op:hover:enabled{border-color:var(--ink)}.op:disabled{color:inherit;cursor:default}.op.r{border-color:var(--ok);border-width:2.5px}.op.w{border-color:var(--no);border-width:2.5px}.ex{margin:8px 0 0}
+#pn{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.card{border:2px solid var(--ink);border-radius:14px;min-height:240px;max-width:680px;padding:28px;display:grid;place-items:center;text-align:center;font-size:21px;margin:18px 0;overflow-x:auto}.card.b{background:var(--tag);color:var(--tagink)}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.fg{columns:2 400px;column-gap:48px}.fg section{break-inside:avoid;margin-bottom:26px}.fg h3{margin-top:0}.fg dl{margin:0}.fg dt{font-weight:600;font-size:16px;margin-top:10px}.fg dd{margin:2px 0;overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}th,td{padding-right:10px}.viz{padding:14px 12px 6px}nav{gap:16px}nav select{flex:none;width:130px}}
+</style>
+<script>
+{__VIZ__
+const D=__DATA__;
+const $=i=>document.getElementById(i),KEY='abr-v1';let st={q:{},c:{},last:1};try{st={...st,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+$('jump').innerHTML='<option value="home">Go to module</option>'+D.mods.map((m,i)=>`<option value="m${i+1}">${i+1}. ${m.title}</option>`).join('');$('jump').onchange=e=>location.hash=e.target.value;
+$('deck').innerHTML='<option value="0">All modules</option>'+D.mods.map((m,i)=>`<option value="${i+1}">${i+1}. ${m.title}</option>`).join('');
+$('fs').innerHTML='<div class="fg">'+D.mods.map((m,i)=>`<section><h3>${m.title}</h3><dl>${m.cards.map(c=>`<dt>${c[0]}</dt><dd>${c[1]}</dd>`).join('')}</dl></section>`).join('')+'</div>';$('src').innerHTML=D.sources;
+$('cont').onclick=()=>location.hash='m'+st.last;
+function home(){$('mods').innerHTML=D.mods.map((m,i)=>{const b=st.q[i+1];return`<li><a href="#m${i+1}"><span class="no">${i+1}</span><span class="nm">${m.title}</span><span class="sc">${b===undefined?'Not tested':'Best '+b+' of '+m.quiz.length}</span></a></li>`}).join('');$('cont').textContent=(st.last>1?'Continue':'Start')+' module '+st.last}
+function quiz(n){const Q=D.mods[n-1].quiz;let done=0,ok=0;$('quiz').innerHTML='<h2>Test yourself</h2>'+Q.map((q,i)=>`<fieldset data-i="${i}"><legend>${i+1}. ${q.q}</legend>${shuf(q.o.map((t,k)=>[t,k])).map(([t,k])=>`<button class="op" data-k="${k}">${t}</button>`).join('')}<p class="ex" hidden></p></fieldset>`).join('')+'<p id="res" aria-live="polite"></p><button id="again" hidden>Try again</button>';
+ $('quiz').onclick=e=>{if(e.target.id==='again')return quiz(n);const b=e.target.closest('.op');if(!b||b.disabled)return;const f=b.closest('fieldset'),q=Q[f.dataset.i],r=b.dataset.k==='0';f.querySelectorAll('.op').forEach(x=>{x.disabled=true;if(x.dataset.k==='0')x.classList.add('r')});if(!r)b.classList.add('w');const x=f.querySelector('.ex');x.hidden=false;x.innerHTML=`<b>${r?'Correct.':'Not this one.'}</b> ${q.e}`;ok+=r;
+  if(++done===Q.length){st.q[n]=Math.max(st.q[n]||0,ok);save();$('res').innerHTML=`<b class="big" style="font-size:28px">${ok} of ${Q.length}</b>`;$('again').hidden=false}}}
+function mod(n){const m=D.mods[n-1];st.last=n;save();$('art').innerHTML=m.html;$('art').querySelectorAll('[data-viz]').forEach(mount);const c=$('copy');if(c)c.onclick=()=>navigator.clipboard.writeText($('code').textContent).then(()=>c.textContent='Copied',()=>c.textContent='Select the code and copy it');quiz(n);
+ $('pn').innerHTML=(n>1?`<a href="#m${n-1}"><button tabindex="-1">Previous module</button></a>`:'')+(n<D.mods.length?`<a href="#m${n+1}"><button tabindex="-1" class="pri">Next: ${D.mods[n].title}</button></a>`:`<a href="#cards"><button tabindex="-1" class="pri">Review the flashcards</button></a>`)}
+let deck=[];function cards(){const d=+$('deck').value;deck=D.mods.flatMap((m,i)=>!d||d===i+1?m.cards.map((c,j)=>({c,id:(i+1)+'.'+j,m:m.title})):[]);deck=shuf(deck).sort((a,b)=>(st.c[a.id]||0)-(st.c[b.id]||0));flip(0)}
+function flip(b){const x=deck[0],kn=deck.filter(d=>(st.c[d.id]||0)>0).length;$('fc').innerHTML=`<div class="sc">${x.m}. You know ${kn} of ${deck.length}.</div><div class="card ${b?'b':''}"><div>${x.c[b]}</div></div><div class="row">${b?'<button data-a="0">Missed it</button><button class="pri" data-a="1">Knew it</button>':'<button class="pri" data-a="f">Turn the card</button>'}</div>`;
+ $('fc').onclick=e=>{const a=e.target.dataset.a;if(!a)return;if(a==='f'){flip(1);$('fc').querySelector('.pri').focus();return}const y=deck.shift();if(a==='1'){st.c[y.id]=(st.c[y.id]||0)+1;deck.push(y)}else{st.c[y.id]=0;deck.splice(Math.min(3,deck.length),0,y)}save();flip(0);$('fc').querySelector('.pri').focus()}}
+$('deck').onchange=cards;
+function route(){const h=location.hash.slice(1)||'home',m=/^m(\d+)$/.exec(h),n=m&&D.mods[m[1]-1]?+m[1]:0,v=n?'mod':['cards','formulas','sources'].includes(h)?h:'home';for(const s of['home','mod','cards','formulas','sources'])$('v-'+s).hidden=s!==v;
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(n?'home':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('jump').value=n?h:'home';if(v==='home')home();if(n)mod(n);if(v==='cards')cards();scrollTo(0,0)}
+addEventListener('hashchange',route);document.querySelectorAll('.hero [data-viz]').forEach(mount);route();}
+</script></body></html>
