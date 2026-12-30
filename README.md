@@ -47,3 +47,5 @@ Edit `course/*.md` or `quiz/quiz.txt`, then rebuild the site with `npm install &
 ## Credit
 
 The topics and linked lectures come from [Professor Julius van der Werf's page](https://jvanderw.une.edu.au/) and the teachers named in [SOURCES.md](SOURCES.md). Their files are linked, not included, because the site states no licence for reuse. The text, code and figures here were written by Rishap Dhakal using Claude and are not endorsed by those teachers. `SOURCES.md` says what was and was not read.
+
+
